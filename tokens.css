@@ -1,0 +1,22 @@
+/* OpenSuite Design: Tokens. Farben, Akzente, Radien, Schriften, Hell und Dunkel.
+   Quelle der Wahrheit ist OpenFret. Nicht in den Apps ändern, sondern hier. */
+:root{color-scheme:light dark;
+--bg:light-dark(color-mix(in srgb,var(--a) 4%,#f2f2f7),color-mix(in srgb,var(--ad) 5%,#1c1c1e));--card:light-dark(color-mix(in srgb,var(--a) 1.5%,#fff),color-mix(in srgb,var(--ad) 6%,#2c2c2e));--card2:light-dark(color-mix(in srgb,var(--a) 1.5%,#fff),color-mix(in srgb,var(--ad) 7%,#3a3a3c));--ink:light-dark(#000,#fff);--mut:light-dark(color-mix(in srgb,var(--a) 8%,#6c6c70),color-mix(in srgb,var(--ad) 10%,#98989f));--ter:#8e8e93;
+--sep:light-dark(color-mix(in srgb,var(--a) 6%,#e5e5ea),color-mix(in srgb,var(--ad) 10%,#3a3a3c));--fill:light-dark(color-mix(in srgb,var(--a) 10%,rgba(118,118,128,.10)),color-mix(in srgb,var(--ad) 14%,rgba(118,118,128,.22)));--sh:light-dark(rgba(0,0,0,.12),rgba(0,0,0,.55));
+--glass:light-dark(color-mix(in srgb,var(--a) 4%,rgba(255,255,255,.72)),color-mix(in srgb,var(--ad) 8%,rgba(44,44,46,.72)));--glass2:light-dark(rgba(255,255,255,.16),rgba(30,30,34,.24));--rimA:light-dark(rgba(255,255,255,1),rgba(255,255,255,.5));--rimB:light-dark(rgba(255,255,255,.15),rgba(255,255,255,.04));--hiA:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.4));--hiB:light-dark(rgba(255,255,255,.65),rgba(255,255,255,.18));--occ:light-dark(rgba(255,255,255,.22),rgba(0,0,0,.35));--sheen:light-dark(rgba(255,255,255,.16),rgba(255,255,255,.07));--gs1:light-dark(rgba(0,0,0,.1),rgba(0,0,0,.5));--gs2:light-dark(rgba(0,0,0,.16),rgba(0,0,0,.6));
+--btn:light-dark(var(--a),var(--ad));--acc:light-dark(var(--a),var(--atd));--tint:light-dark(rgba(var(--ar),.12),rgba(var(--ard),.28));
+--chord:light-dark(var(--at),var(--atd));
+--ok:light-dark(#1f7a36,#30d158);--warn:light-dark(#c93400,#ff9f0a);--bad:light-dark(#d70015,#ff453a);
+--r-card:24px;--r-ctl:16px;--r-sm:10px;--r-xs:6px;--tabs-h:64px;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+:root{--a:#4c55bc;--al:#7988ed;--ald:#8b9bfe;--ad:#7988ed;--at:#323981;--atd:#c4cefd;--ar:76,85,188;--ard:121,136,237;--dkc:#4c49f3;--dkw:#7d7bf4;--dk1:#5351ec;--dk2:#ec519c;--dk3:#e9ec51;--dk4:#51eca1}
+html[data-accent=violett]{--a:#7945ab;--al:#a878db;--ald:#bb8aef;--ad:#a878db;--at:#522d74;--atd:#dec3fe;--ar:121,69,171;--ard:168,120,219;--dkc:#c049f3;--dkw:#d07bf4;--dk1:#bd51ec;--dk2:#ec7051;--dk3:#7fec51;--dk4:#51cdec}
+html[data-accent=pink]{--a:#a52f63;--al:#d86692;--ald:#ed79a4;--ad:#d86692;--at:#711e42;--atd:#febbd1;--ar:165,47,99;--ard:216,102,146;--dkc:#f34987;--dkw:#f47ba7;--dk1:#ec5189;--dk2:#d7ec51;--dk3:#51ecb3;--dk4:#6551ec}
+html[data-accent=salbei]{--a:#057649;--al:#15ad6e;--ald:#37c080;--ad:#15ad6e;--at:#045030;--atd:#97e5b8;--ar:5,118,73;--ard:21,173,110;--dkc:#49f3a4;--dkw:#7bf4bc;--dk1:#51eca3;--dk2:#5651ec;--dk3:#ec5199;--dk4:#e6ec51}
+html[data-accent=ozean]{--a:#0065b0;--al:#3e96ea;--ald:#52a9fe;--ad:#3e96ea;--at:#024478;--atd:#afd5fd;--ar:0,101,176;--ard:62,150,234;--dkc:#4996f3;--dkw:#7bb2f4;--dk1:#5196ec;--dk2:#ec51e4;--dk3:#eca651;--dk4:#51ec58}
+html[data-accent=bernstein]{--a:#994a07;--al:#d8732b;--ald:#ed8641;--ad:#d8732b;--at:#693000;--atd:#ffc29e;--ar:153,74,7;--ard:216,115,43;--dkc:#f39849;--dkw:#f4b47b;--dk1:#ec9951;--dk2:#56ec51;--dk3:#51a3ec;--dk4:#e651ec}
+html[data-theme=light]{color-scheme:light}
+html[data-theme=dark]{color-scheme:dark}
+:root{--tb-b:max(10px,calc(env(safe-area-inset-bottom) - 12px))}
+:root{--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--card2:light-dark(#fff,#2c2c2e);--mut:light-dark(#6c6c70,#98989f);--sep:light-dark(#e5e5ea,#38383a);--fill:light-dark(rgba(118,118,128,.12),rgba(118,118,128,.24));--glass:light-dark(rgba(255,255,255,.72),rgba(44,44,46,.72));
+--cb:light-dark(#006ebe,#8bc3fd);--cg:light-dark(#068050,#6cd79d);--co:light-dark(#a55109,#fda670);--cr:light-dark(#b2403d,#fda19a);--ct:light-dark(#02798b,#32d3ee);--cp:light-dark(#8050b0,#d0a9fe)}
