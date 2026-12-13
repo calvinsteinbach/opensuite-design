@@ -6,7 +6,7 @@ Versionen folgen [SemVer](https://semver.org/lang/de/). Solange die Hauptversion
 
 Erste Veröffentlichung.
 
-- Design-Tokens als JSON (43 Kern-Tokens plus sechs Akzentfarben), Generator ohne Abhängigkeiten, Namensschema `--os-{kategorie}-{rolle}`.
+- Design-Tokens als JSON (51 Kern-Tokens plus sechs Akzentfarben), Generator ohne Abhängigkeiten, Namensschema `--os-{kategorie}-{rolle}`.
 - Kontrastprüfung nach WCAG 2.1 im Build (68 Paare, hell und dunkel).
 - Bausteine: Knopf, Segment-Schalter, Chip, Badge, Karte und Liste, Kopfzeile, Tab-Leiste, Toast, Sheet, Eingabefeld, Schalter.
 - Glas-Effekt (`glass.css`), Vorschauseite, Migrationswerkzeug für alte Variablennamen.
