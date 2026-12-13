@@ -115,7 +115,7 @@ class Komponenten(unittest.TestCase):
         self.assertEqual(self._mit('/* #fff rgba(0,0,0,1) */ .x{color:var(--os-color-text-primary)}'), [])
     def test_ausgabe_enthaelt_alle_bausteine(self):
         css = build.build_components()
-        for sel in ('.btn{', '.seg{', '.chip{', '.badge{', '.card{', '.list{', '.empty{'):
+        for sel in ('.btn{', '.seg{', '.chip{', '.badge{', '.card{', '.list{', '.empty{', '.top{', '.tabs{', '.toast{', '.sheet{', '.inp{', '.sw{'):
             self.assertIn(sel, css)
         self.assertEqual(css.count('{'), css.count('}'))
 

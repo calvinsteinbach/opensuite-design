@@ -1,0 +1,8 @@
+/* Tab-Leiste (.tabs, schwebend am unteren Rand). Aufbau: <nav class="tabs glass"><div class="in"><a class="on">…</a>…</div></nav>. Die Spalten passen sich der Zahl der Tabs an.
+   .lens ist die gleitende Linse hinter dem aktiven Tab (glass.css). Die Farben der einzelnen Tabs gehören der App. */
+.tabs{position:fixed;z-index:30;left:50%;bottom:var(--os-space-tabbar-inset);transform:translate3d(-50%,0,0);width:min(440px,calc(100% - 32px));border-radius:24px;touch-action:none;user-select:none;-webkit-user-select:none}
+.tabs .in{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;padding:5px}
+.tabs a{position:relative;z-index:1;display:grid;place-items:center;align-content:center;gap:2px;height:54px;border-radius:18px;text-decoration:none;color:var(--os-color-text-primary);font-size:11px;line-height:13px;font-weight:600;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-drag:none}
+.tabs a svg{width:24px;height:24px}
+.tabs a.on{color:var(--os-color-accent-emphasis)}
+.tabs a:focus,.tabs a:focus-visible:not(:hover){outline:none}

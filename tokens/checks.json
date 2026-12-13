@@ -182,6 +182,20 @@
    "fg": "token:color-text-primary:dark",
    "bg": "token:color-fill-control-selected:dark",
    "min": 4.5
+  },
+  {
+   "id": "toast-hell",
+   "label": "Toast-Text (hell, auf nahezu deckendem #1c1c1e)",
+   "fg": "token:color-text-on-toast:light",
+   "bg": "#1c1c1e",
+   "min": 7
+  },
+  {
+   "id": "toast-dunkel",
+   "label": "Toast-Text (dunkel, auf nahezu deckendem #f2f2f7)",
+   "fg": "token:color-text-on-toast:dark",
+   "bg": "#f2f2f7",
+   "min": 7
   }
  ]
 }

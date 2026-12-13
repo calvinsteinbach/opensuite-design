@@ -89,7 +89,7 @@ def build_css(core):
 
 
 # ---------- Komponenten ----------
-COMPONENT_ORDER = ['button', 'segmented', 'chip', 'badge', 'card']
+COMPONENT_ORDER = ['button', 'segmented', 'chip', 'badge', 'card', 'header', 'tabbar', 'toast', 'sheet', 'input', 'switch']
 
 def component_files():
     d = os.path.join(ROOT, 'src', 'components')
@@ -124,7 +124,13 @@ DEMO = '''<h2>Bausteine</h2>
 <h4>Segment</h4><p><span class="seg"><button class="on">Eins</button><button>Zwei</button><button>Drei</button></span></p>
 <h4>Chip</h4><p class="row"><button class="chip on">Alle</button><button class="chip">Favoriten</button><button class="chip">Eigene</button></p>
 <h4>Badge</h4><p>Titel<span class="badge">Grau</span><span class="badge a">Blau</span><span class="badge b-g">Grün</span><span class="badge b-o">Orange</span><span class="badge b-r">Rot</span><span class="badge b-t">Türkis</span><span class="badge b-p">Violett</span></p>
-<h4>Karte und Liste</h4><div class="card"><ul class="list"><li style="padding:12px 16px">Erste Zeile</li><li style="padding:12px 16px">Zweite Zeile</li></ul></div><div class="card" style="margin-top:8px"><div class="empty">Noch nichts da</div></div></div>'''
+<h4>Karte und Liste</h4><div class="card"><ul class="list"><li style="padding:12px 16px">Erste Zeile</li><li style="padding:12px 16px">Zweite Zeile</li></ul></div><div class="card" style="margin-top:8px"><div class="empty">Noch nichts da</div></div>
+<h4>Kopfzeile</h4><header class="top compact" style="position:static"><div class="in"><button class="btn ghost">Zurück</button><h1>Titel<small>Untertitel</small></h1><button class="btn pri">Fertig</button></div></header>
+<h4>Tab-Leiste</h4><nav class="tabs glass" style="position:static;transform:none;width:100%"><div class="in" style="grid-template-columns:none"><a class="on">Songs</a><a>Akkorde</a><a>Stimmen</a></div></nav>
+<h4>Eingabefeld</h4><p><input class="inp" placeholder="Suchen"></p><p style="margin-top:8px"><select class="inp"><option>Auswahl</option></select></p>
+<h4>Schalter</h4><p class="row"><button class="sw on" role="switch" aria-checked="true"><i></i></button><button class="sw" role="switch" aria-checked="false"><i></i></button></p>
+<h4>Toast</h4><p><span class="toast has-act" style="position:static;transform:none">Gespeichert<button class="tact">Rückgängig</button></span></p>
+<h4>Sheet</h4><div class="sheet-bg" style="position:relative;height:150px;animation:none;border-radius:var(--os-radius-card);overflow:hidden"><div class="sheet" style="animation:none"><h3>Titel</h3><div class="card"><div class="empty">Inhalt</div></div></div></div></div>'''
 
 # ---------- Namensschema und Verweise ----------
 def lint(core, legacy):
@@ -176,7 +182,7 @@ def build_preview(core, rows):
     nok = sum(1 for r in rows if r[6] == 'ok')
     return f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OpenSuite Design</title><link rel="stylesheet" href="./tokens.css"><link rel="stylesheet" href="./glass.css"><link rel="stylesheet" href="./components.css">
-<style>body{{margin:0;background:var(--os-color-bg-page);color:var(--os-color-text-primary);font:16px/1.4 -apple-system,system-ui,sans-serif}}main{{max-width:960px;margin:0 auto;padding:24px 16px 80px}}
+<style>*{{box-sizing:border-box;min-width:0}}body{{margin:0;background:var(--os-color-bg-page);color:var(--os-color-text-primary);font:16px/1.4 -apple-system,system-ui,sans-serif}}main{{max-width:960px;margin:0 auto;padding:24px 16px 80px}}
 h1{{margin:0 0 4px}}h3{{margin:28px 0 8px}}p{{color:var(--os-color-text-secondary)}}.acc{{display:flex;gap:8px;margin:12px 0}}.acc button{{width:36px;height:36px;border-radius:10px;border:2px solid var(--os-color-separator);cursor:pointer}}
 .pane{{display:grid;grid-template-columns:1fr 1fr;gap:12px}}@media(max-width:700px){{.pane{{grid-template-columns:1fr}}}}
 .mode{{background:var(--os-color-bg-page);color:var(--os-color-text-primary);padding:16px;border-radius:var(--os-radius-card);border:1px solid var(--os-color-separator)}}.mode h2{{margin:0 0 8px;font-size:15px;color:var(--os-color-text-secondary)}}

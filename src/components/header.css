@@ -1,0 +1,22 @@
+/* Kopfzeile (.top). Aufbau: <header class="top"><div class="in">…<h1>Titel<small>Untertitel</small></h1>…Knöpfe…</div></header>.
+   Standard: große Überschrift, klebt oben und wird beim Scrollen (.scrolled, setzt die App) zu einer schmalen Glasleiste.
+   .top.compact: schmale Leiste für Unterseiten, zentrierter Titel. Symbolknöpfe in der Kopfzeile: .btn.icon (36 px, die Leiste gibt Platz drumherum). */
+.top{padding-top:env(safe-area-inset-top)}
+.top .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:20px 20px 4px}
+.top h1{font-size:34px;line-height:41px;margin:0;font-weight:700;letter-spacing:-.02em;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top h1 small{display:block;font-size:15px;line-height:20px;font-weight:400;letter-spacing:-.01em;color:var(--os-color-text-secondary)}
+.top.compact{position:sticky;top:0;z-index:20;background:var(--os-color-bg-bar);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-bottom:.5px solid var(--os-color-separator)}
+.top.compact .in{padding:8px 12px;min-height:52px}
+.top.compact h1{font-size:17px;line-height:22px;font-weight:600;letter-spacing:-.01em;text-align:center}
+.top.compact h1 small{font-size:13px;line-height:16px}
+.top .btn.icon{background:var(--os-color-accent-tint);width:36px;min-height:36px;border-radius:var(--os-radius-small)}
+.top .btn.icon.ghost{background:transparent}
+.top .btn.icon.pri{background:var(--os-color-accent-fill);color:var(--os-color-text-on-accent)}
+.top .btn.icon svg{width:20px;height:20px}
+.top.compact .btn.ghost:not(.icon){min-height:36px;padding:0 8px;font-weight:400}
+.top.compact .btn.pri:not(.icon){min-height:36px;border-radius:var(--os-radius-small);font-size:15px}
+.top:not(.compact){position:sticky;top:0;z-index:20;transition:background-color .2s,box-shadow .2s}
+.top:not(.compact) .in{min-height:66px}
+.top:not(.compact) h1{transition:font-size .2s,line-height .2s}
+.top.scrolled:not(.compact){background:var(--os-color-bg-bar);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 .5px 0 var(--os-color-separator)}
+.top.scrolled:not(.compact) h1{font-size:20px;line-height:26px}

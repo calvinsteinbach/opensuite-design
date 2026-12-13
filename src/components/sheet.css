@@ -1,0 +1,8 @@
+/* Sheet (.sheet-bg + .sheet): Fenster von unten. Aufbau: <div class="sheet-bg"><div class="sheet"><h3>Titel</h3>…</div></div>. Der Hintergrund dunkelt ab (--os-color-scrim). */
+.sheet-bg{position:fixed;inset:0;background:var(--os-color-scrim);z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:os-sheet-fade .2s ease}
+.sheet{background:var(--os-color-bg-page);width:100%;max-width:640px;border-radius:14px 14px 0 0;padding:8px 16px calc(24px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;animation:os-sheet-up .32s cubic-bezier(.2,.8,.2,1)}
+.sheet::before{content:'';display:block;width:36px;height:5px;border-radius:3px;background:var(--os-color-separator);margin:0 auto 10px}
+.sheet h3{margin:0;font-size:22px;line-height:28px;font-weight:700;color:var(--os-color-accent-emphasis)}
+.sheet .card{background:var(--os-color-bg-surface)}
+@keyframes os-sheet-up{from{transform:translateY(40px);opacity:.4}}
+@keyframes os-sheet-fade{from{background:transparent}}

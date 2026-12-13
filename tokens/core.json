@@ -248,6 +248,50 @@
    "value": "0 1px 2px light-dark(rgba(0,0,0,.05),rgba(0,0,0,.3)),0 0 0 .5px light-dark(rgba(0,0,0,.04),rgba(255,255,255,.05))",
    "role": "Karte: feine Kante und weicher Schatten",
    "group": "Effekte"
+  },
+  "color-bg-bar": {
+   "light": "rgba(242,242,247,.82)",
+   "dark": "rgba(28,28,30,.82)",
+   "role": "Halbtransparente Leiste (Kopfzeile beim Scrollen)",
+   "group": "Flächen"
+  },
+  "color-bg-toast": {
+   "light": "rgba(28,28,30,.94)",
+   "dark": "rgba(242,242,247,.96)",
+   "role": "Toast: Meldung am unteren Rand (umgekehrt zum Modus)",
+   "group": "Flächen"
+  },
+  "color-text-on-toast": {
+   "light": "#ffffff",
+   "dark": "#000000",
+   "role": "Text im Toast",
+   "group": "Text"
+  },
+  "color-fill-on-toast": {
+   "light": "rgba(255,255,255,.18)",
+   "dark": "rgba(0,0,0,.1)",
+   "role": "Aktionsknopf im Toast",
+   "group": "Flächen"
+  },
+  "color-scrim": {
+   "value": "rgba(0,0,0,.32)",
+   "role": "Abdunkelung hinter einem Sheet",
+   "group": "Flächen"
+  },
+  "color-switch-knob": {
+   "value": "#ffffff",
+   "role": "Knopf des Ein/Aus-Schalters",
+   "group": "Flächen"
+  },
+  "shadow-knob": {
+   "value": "0 2px 4px rgba(0,0,0,.25)",
+   "role": "Schatten des Schalterknopfs",
+   "group": "Effekte"
+  },
+  "shadow-floating": {
+   "value": "0 10px 30px -10px rgba(0,0,0,.5)",
+   "role": "Schatten schwebender Meldungen (Toast)",
+   "group": "Effekte"
   }
  },
  "accents": {

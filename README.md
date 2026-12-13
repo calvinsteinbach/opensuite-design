@@ -28,6 +28,12 @@ App-eigene Tokens (zum Beispiel die Farben des Looper-Decks in OpenFret) gehöre
 | Chip | `.chip`, gewählt: `.on` | Filterleiste |
 | Badge | `.badge` mit `.a`, `.b-r`, `.b-g`, `.b-o`, `.b-t`, `.b-p` | Farben aus `--os-color-category-*` |
 | Karte, Liste | `.card`, `.list` mit `li`, `.empty` | Linien zwischen Zeilen, ohne die erste |
+| Kopfzeile | `.top` (+ `.compact`), darin `.in`, `h1`, `small` | große Überschrift, wird beim Scrollen (`.scrolled`) zur Glasleiste |
+| Tab-Leiste | `.tabs` mit `.in` und `a` (aktiv: `.on`) | schwebend, Spalten passen sich der Zahl der Tabs an |
+| Toast | `.toast`, mit Aktion `.has-act` und `.tact` | Farben umgekehrt zum Modus |
+| Sheet | `.sheet-bg` mit `.sheet` | Fenster von unten, Animationen heißen `os-sheet-*` |
+| Eingabefeld | `.inp` (input, select, textarea) | mindestens 44 px hoch |
+| Schalter | `.sw` mit innerem `<i>`, an: `.on` | als `<button role="switch" aria-checked>` |
 
 Die Klassennamen sind die gemeinsame Schnittstelle der Apps. Komponenten benutzen nur semantische Tokens (keine Primitive, keine festen Farben, kein `!important`), das prüft der Build.
 
