@@ -60,7 +60,7 @@ def run_checks(core, checks):
     return errors, known, rows
 
 # ---------- CSS ----------
-ACC_KEYS = ['a', 'al', 'ald', 'ad', 'at', 'atd', 'ar', 'ard']
+ACC_KEYS = ['a', 'al', 'ald', 'ad', 'adb', 'at', 'atd', 'ar', 'ard']
 
 def decl(name, t):
     if 'light' in t:

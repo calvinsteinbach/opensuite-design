@@ -33,7 +33,7 @@
   },
   "ter": {
    "value": "#8e8e93",
-   "role": "Drittext, Hinweise",
+   "role": "Dritte Grautönung für Symbole, Pfeile und Linien. Nicht für Text (dafür --mut)",
    "group": "Text"
   },
   "sep": {
@@ -116,8 +116,8 @@
   },
   "btn": {
    "light": "var(--a)",
-   "dark": "var(--ad)",
-   "role": "Gefüllter Akzentknopf",
+   "dark": "var(--adb)",
+   "role": "Gefüllter Akzentknopf (dunkel mit dunklerer Stufe, damit weißer Text 4,5:1 erreicht)",
    "group": "Akzent"
   },
   "acc": {
@@ -231,7 +231,8 @@
    "at": "#323981",
    "atd": "#c4cefd",
    "ar": "76,85,188",
-   "ard": "121,136,237"
+   "ard": "121,136,237",
+   "adb": "#616dd0"
   },
   "violett": {
    "a": "#7945ab",
@@ -241,7 +242,8 @@
    "at": "#522d74",
    "atd": "#dec3fe",
    "ar": "121,69,171",
-   "ard": "168,120,219"
+   "ard": "168,120,219",
+   "adb": "#8f5fc0"
   },
   "pink": {
    "a": "#a52f63",
@@ -251,7 +253,8 @@
    "at": "#711e42",
    "atd": "#febbd1",
    "ar": "165,47,99",
-   "ard": "216,102,146"
+   "ard": "216,102,146",
+   "adb": "#be4f7b"
   },
   "salbei": {
    "a": "#057649",
@@ -261,7 +264,8 @@
    "at": "#045030",
    "atd": "#97e5b8",
    "ar": "5,118,73",
-   "ard": "21,173,110"
+   "ard": "21,173,110",
+   "adb": "#048754"
   },
   "ozean": {
    "a": "#0065b0",
@@ -271,7 +275,8 @@
    "at": "#024478",
    "atd": "#afd5fd",
    "ar": "0,101,176",
-   "ard": "62,150,234"
+   "ard": "62,150,234",
+   "adb": "#1878ca"
   },
   "bernstein": {
    "a": "#994a07",
@@ -281,7 +286,8 @@
    "at": "#693000",
    "atd": "#ffc29e",
    "ar": "153,74,7",
-   "ard": "216,115,43"
+   "ard": "216,115,43",
+   "adb": "#bb5b05"
   }
  },
  "default_accent": "indigo"
