@@ -10,11 +10,26 @@ Quelle der Wahrheit für das Aussehen ist OpenFret.
 |---|---|
 | `tokens/core.json` | Kern-Tokens: Farben (hell und dunkel), sechs Akzente, Radien, Maße, Schrift. Jede Zeile mit Rolle und Gruppe |
 | `tokens/checks.json` | Kontrastregeln (WCAG 2.1). Bekannte Abweichungen sind mit Grund und Untergrenze eingetragen |
+| `tokens/legacy.json` | Alte Kurznamen auf neue Namen abgebildet (für Migration und `dist/legacy.css`) |
 | `src/glass.css` | Flüssigglas für die Tab-Leiste (`.glass`, `.lens`) |
-| `tools/build.py` | Erzeugt `dist/tokens.css`, `dist/glass.css` und `dist/preview.html`, prüft den Kontrast |
+| `tools/build.py` | Erzeugt `dist/tokens.css`, `dist/legacy.css`, `dist/glass.css` und `dist/preview.html`, prüft Kontrast und Namensschema |
+| `tools/migrate_names.py` | Benennt veraltete Variablen in einer App auf das semantische Schema um |
 | `tests/` | Tests für Generator und Kontrastprüfung |
 
 App-eigene Tokens (zum Beispiel die Farben des Looper-Decks in OpenFret) gehören **nicht** hierher, sondern in die App.
+
+## Namensschema
+
+`--os-{kategorie}-{rolle}[-{variante}]`, Präfix `os` gegen Kollisionen mit App-eigenen Variablen. Kategorien: `color`, `glass`, `radius`, `size`, `space`, `font`, `shadow`.
+
+| Stufe | Beispiele | Verwendung |
+|---|---|---|
+| Primitive (Skala) | `--os-accent-700` (dunkel) bis `--os-accent-200` (hell) | nur in den Tokens selbst, nie in Komponenten oder Apps |
+| Semantisch (Rolle) | `--os-color-bg-page`, `--os-color-text-secondary`, `--os-color-accent-fill`, `--os-color-danger` | Komponenten und Apps |
+| Maße | `--os-radius-card`, `--os-size-tabbar-height`, `--os-font-mono` | Komponenten und Apps |
+
+Der Build prüft Schema, Verweise und, dass die Akzentskala von dunkel nach hell steigt. `dist/legacy.css` bildet die alten Kurznamen (`--bg`, `--a` …) auf die neuen ab, nur für Apps, die noch nicht umgestellt sind.
+`python3 -I tools/migrate_names.py DATEI …` stellt eine App maschinell um.
 
 ## Benutzen
 

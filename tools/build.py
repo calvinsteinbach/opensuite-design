@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""OpenSuite Design: baut dist/tokens.css, dist/glass.css und dist/preview.html aus tokens/*.json und prüft den Kontrast.
+"""OpenSuite Design: baut dist/tokens.css, dist/legacy.css, dist/glass.css und dist/preview.html aus tokens/*.json, prüft Kontrast und Namensschema.
 Nur Standardbibliothek. Aufruf: python3 -I tools/build.py [--out ORDNER]. Endet mit Fehler, wenn ein Kontrastpaar unter dem Mindestwert liegt."""
 import json, os, re, shutil, sys, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+NAME_RX = re.compile(r'^(color|glass|radius|size|space|font|shadow)(-[a-z0-9]+)+$')  # --os-{kategorie}-{rolle}[-{variante}]
+ACC_RX = re.compile(r'^accent-\d{3}(-rgb)?$')  # Primitive: nur in tokens/core.json und deren Ableitungen, nie in Komponenten
 
 def load(name):
     with open(os.path.join(ROOT, 'tokens', name), encoding='utf-8') as f:
@@ -60,27 +62,65 @@ def run_checks(core, checks):
     return errors, known, rows
 
 # ---------- CSS ----------
-ACC_KEYS = ['a', 'al', 'ald', 'ad', 'adb', 'at', 'atd', 'ar', 'ard']
+ACC_KEYS = ['700', '600', '500', '400', '300', '200', '600-rgb', '400-rgb']
+
+PREFIX = 'os'
 
 def decl(name, t):
     if 'light' in t:
         l, d = t['light'], t['dark']
-        return f'--{name}:{l}' if l == d else f'--{name}:light-dark({l},{d})'
-    return f'--{name}:{t["value"]}'
+        return f'--{PREFIX}-{name}:{l}' if l == d else f'--{PREFIX}-{name}:light-dark({l},{d})'
+    return f'--{PREFIX}-{name}:{t["value"]}'
 
 def build_css(core):
     out = ['/* OpenSuite Design: Tokens. Erzeugt aus tokens/core.json, nicht von Hand ändern. */']
     default = core['default_accent']
     rules = ['color-scheme:light dark'] + [decl(n, t) for n, t in core['tokens'].items()]
-    rules += [f'--{k}:{core["accents"][default][k]}' for k in ACC_KEYS]
+    rules += [f'--{PREFIX}-accent-{k}:{core["accents"][default][k]}' for k in ACC_KEYS]
     out.append(':root{' + ';\n'.join(rules) + '}')
     for name, acc in core['accents'].items():
         if name == default:
             continue
-        out.append(f'html[data-accent={name}]{{' + ';'.join(f'--{k}:{acc[k]}' for k in ACC_KEYS) + '}')
+        out.append(f'html[data-accent={name}]{{' + ';'.join(f'--{PREFIX}-accent-{k}:{acc[k]}' for k in ACC_KEYS) + '}')
     out.append('html[data-theme=light]{color-scheme:light}')
     out.append('html[data-theme=dark]{color-scheme:dark}')
     return '\n'.join(out) + '\n'
+
+
+# ---------- Namensschema und Verweise ----------
+def lint(core, legacy):
+    """Prüft Namensschema, Verweise und die Akzent-Skala. Gibt eine Liste von Fehlertexten zurück."""
+    errs = []
+    names = set(core['tokens'])
+    prims = {f'accent-{k}' for k in ACC_KEYS}
+    for n, t in core['tokens'].items():
+        if not NAME_RX.match(n):
+            errs.append(f'Name "{n}" passt nicht zum Schema {NAME_RX.pattern}')
+        vals = [t[k] for k in ('light', 'dark', 'value') if k in t]
+        for v in vals:
+            for ref in re.findall(r'var\(--' + PREFIX + r'-([a-z0-9-]+)\)', v):
+                if ref not in names and ref not in prims:
+                    errs.append(f'{n}: Verweis auf unbekanntes Token "{ref}"')
+            for raw in re.findall(r'var\(--([a-z0-9-]+)\)', v):
+                if not raw.startswith(PREFIX + '-') and raw not in ('os',):
+                    errs.append(f'{n}: Verweis ohne Präfix "--{raw}"')
+    for n, acc in core['accents'].items():
+        if sorted(acc) != sorted(ACC_KEYS):
+            errs.append(f'Akzent {n}: Schlüssel {sorted(acc)} statt {sorted(ACC_KEYS)}')
+            continue
+        order = ['700', '600', '500', '400', '300', '200']
+        lums = [luminance(acc[k]) for k in order]
+        if not all(lums[i] < lums[i + 1] for i in range(len(lums) - 1)):
+            errs.append(f'Akzent {n}: Skala 700 bis 200 steigt nicht von dunkel nach hell')
+    for old, new in legacy['map'].items():
+        if new not in names and new not in prims:
+            errs.append(f'legacy: "{old}" zeigt auf unbekanntes Token "{new}"')
+    return errs
+
+def build_legacy(legacy):
+    body = ';'.join(f'--{old}:var(--{PREFIX}-{new})' for old, new in legacy['map'].items())
+    return ('/* OpenSuite Design: VERALTETE Namen als Alias auf die neuen. Nur für Apps, die noch nicht umgestellt sind\n'
+            '   (tools/migrate_names.py stellt um). Wird entfernt, sobald keine App sie mehr braucht. */\n:root{' + body + '}\n')
 
 # ---------- Vorschauseite ----------
 def build_preview(core, rows):
@@ -89,22 +129,22 @@ def build_preview(core, rows):
         groups.setdefault(t['group'], []).append((n, t))
     def swatch(n, t):
         val = f'{t["light"]} / {t["dark"]}' if 'light' in t else t['value']
-        sw = f'<i style="background:var(--{n})"></i>' if t['group'] != 'Maße und Schrift' else ''
-        return f'<li>{sw}<b>--{html.escape(n)}</b><span>{html.escape(t["role"])}</span><code>{html.escape(val)}</code></li>'
+        sw = f'<i style="background:var(--{PREFIX}-{n})"></i>' if t['group'] not in ('Maße und Schrift',) else ''
+        return f'<li>{sw}<b>--{PREFIX}-{html.escape(n)}</b><span>{html.escape(t["role"])}</span><code>{html.escape(val)}</code></li>'
     sections = ''.join(f'<h3>{html.escape(g)}</h3><ul class="tk">' + ''.join(swatch(n, t) for n, t in items) + '</ul>' for g, items in groups.items())
-    accbtn = ''.join(f'<button data-a="{k}" style="background:{v["a"]}" aria-label="{k}" title="{k}"></button>' for k, v in core['accents'].items())
+    accbtn = ''.join(f'<button data-a="{k}" style="background:{v["600"]}" aria-label="{k}" title="{k}"></button>' for k, v in core['accents'].items())
     crow = ''.join(f'<tr class="{s}"><td>{html.escape(l)}</td><td><i style="background:{fg}"></i><i style="background:{bg}"></i></td><td>{r:.2f}</td><td>{m}</td><td>{s}</td></tr>' for _, l, fg, bg, r, m, s in rows if s != 'ok')
     nok = sum(1 for r in rows if r[6] == 'ok')
     return f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OpenSuite Design</title><link rel="stylesheet" href="./tokens.css"><link rel="stylesheet" href="./glass.css">
-<style>body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,system-ui,sans-serif}}main{{max-width:960px;margin:0 auto;padding:24px 16px 80px}}
-h1{{margin:0 0 4px}}h3{{margin:28px 0 8px}}p{{color:var(--mut)}}.acc{{display:flex;gap:8px;margin:12px 0}}.acc button{{width:36px;height:36px;border-radius:10px;border:2px solid var(--sep);cursor:pointer}}
+<style>body{{margin:0;background:var(--os-color-bg-page);color:var(--os-color-text-primary);font:16px/1.4 -apple-system,system-ui,sans-serif}}main{{max-width:960px;margin:0 auto;padding:24px 16px 80px}}
+h1{{margin:0 0 4px}}h3{{margin:28px 0 8px}}p{{color:var(--os-color-text-secondary)}}.acc{{display:flex;gap:8px;margin:12px 0}}.acc button{{width:36px;height:36px;border-radius:10px;border:2px solid var(--os-color-separator);cursor:pointer}}
 .pane{{display:grid;grid-template-columns:1fr 1fr;gap:12px}}@media(max-width:700px){{.pane{{grid-template-columns:1fr}}}}
-.mode{{background:var(--bg);color:var(--ink);padding:16px;border-radius:var(--r-card);border:1px solid var(--sep)}}.mode h2{{margin:0 0 8px;font-size:15px;color:var(--mut)}}
-.tk{{list-style:none;margin:0;padding:0;display:grid;gap:6px}}.tk li{{display:grid;grid-template-columns:36px 90px 1fr;gap:8px;align-items:center;font-size:13px}}.tk i{{width:36px;height:24px;border-radius:6px;border:1px solid var(--sep)}}
-.tk code{{grid-column:2/4;color:var(--mut);font-size:11px;word-break:break-all}}.tk span{{color:var(--mut)}}
-.card{{background:var(--card);border-radius:var(--r-card);padding:16px;margin:8px 0}}.btn{{border:0;border-radius:var(--r-ctl);min-height:44px;padding:0 16px;font:600 17px/1 inherit;background:var(--card);color:var(--acc);cursor:pointer}}.btn.pri{{background:var(--btn);color:#fff}}
-table{{border-collapse:collapse;width:100%;font-size:13px}}td{{padding:4px 8px;border-bottom:1px solid var(--sep)}}td i{{display:inline-block;width:18px;height:18px;border-radius:4px;border:1px solid var(--sep);margin-right:4px;vertical-align:middle}}tr.FEHLER td:last-child{{color:var(--bad);font-weight:700}}tr.bekannt td:last-child{{color:var(--warn);font-weight:700}}</style></head>
+.mode{{background:var(--os-color-bg-page);color:var(--os-color-text-primary);padding:16px;border-radius:var(--os-radius-card);border:1px solid var(--os-color-separator)}}.mode h2{{margin:0 0 8px;font-size:15px;color:var(--os-color-text-secondary)}}
+.tk{{list-style:none;margin:0;padding:0;display:grid;gap:6px}}.tk li{{display:grid;grid-template-columns:36px 90px 1fr;gap:8px;align-items:center;font-size:13px}}.tk i{{width:36px;height:24px;border-radius:6px;border:1px solid var(--os-color-separator)}}
+.tk code{{grid-column:2/4;color:var(--os-color-text-secondary);font-size:11px;word-break:break-all}}.tk span{{color:var(--os-color-text-secondary)}}
+.card{{background:var(--os-color-bg-surface);border-radius:var(--os-radius-card);padding:16px;margin:8px 0}}.btn{{border:0;border-radius:var(--os-radius-control);min-height:44px;padding:0 16px;font:600 17px/1 inherit;background:var(--os-color-bg-surface);color:var(--os-color-accent-text);cursor:pointer}}.btn.pri{{background:var(--os-color-accent-fill);color:#fff}}
+table{{border-collapse:collapse;width:100%;font-size:13px}}td{{padding:4px 8px;border-bottom:1px solid var(--os-color-separator)}}td i{{display:inline-block;width:18px;height:18px;border-radius:4px;border:1px solid var(--os-color-separator);margin-right:4px;vertical-align:middle}}tr.FEHLER td:last-child{{color:var(--os-color-danger);font-weight:700}}tr.bekannt td:last-child{{color:var(--os-color-warning);font-weight:700}}</style></head>
 <body><main><h1>OpenSuite Design</h1><p>Kern-Tokens, erzeugt aus <code>tokens/core.json</code>. Links hell, rechts dunkel. Akzent wählen:</p><div class="acc">{accbtn}</div>
 <div class="pane"><section class="mode" style="color-scheme:light"><h2>Hell</h2>{sections}<div class="card">Karte<br><button class="btn">Knopf</button> <button class="btn pri">Gefüllt</button></div></section>
 <section class="mode" style="color-scheme:dark"><h2>Dunkel</h2>{sections}<div class="card">Karte<br><button class="btn">Knopf</button> <button class="btn pri">Gefüllt</button></div></section></div>
@@ -115,12 +155,20 @@ def main(argv):
     out = os.path.join(ROOT, 'dist')
     if '--out' in argv:
         out = argv[argv.index('--out') + 1]
-    core, checks = load('core.json'), load('checks.json')
+    core, checks, legacy = load('core.json'), load('checks.json'), load('legacy.json')
+    bad = lint(core, legacy)
+    for e in bad:
+        print('  SCHEMA   ' + e, file=sys.stderr)
+    if bad:
+        print(f'{len(bad)} Schemafehler. Build abgebrochen.', file=sys.stderr)
+        return 1
     errors, known, rows = run_checks(core, checks)
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, 'tokens.css'), 'w', encoding='utf-8') as f:
         f.write(build_css(core))
     shutil.copy(os.path.join(ROOT, 'src', 'glass.css'), os.path.join(out, 'glass.css'))
+    with open(os.path.join(out, 'legacy.css'), 'w', encoding='utf-8') as f:
+        f.write(build_legacy(legacy))
     with open(os.path.join(out, 'preview.html'), 'w', encoding='utf-8') as f:
         f.write(build_preview(core, rows))
     print(f'Tokens: {len(core["tokens"])}, Akzente: {len(core["accents"])}, Kontrastprüfungen: {len(rows)}')

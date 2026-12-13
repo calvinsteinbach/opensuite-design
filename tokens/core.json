@@ -1,293 +1,294 @@
 {
- "$beschreibung": "OpenSuite Design: Kern-Tokens. Gelten für alle Apps. Einzige Quelle: daraus entsteht dist/tokens.css.",
+ "$beschreibung": "OpenSuite Design: Kern-Tokens. Gelten für alle Apps. Einzige Quelle: daraus entsteht dist/tokens.css. Namensschema: --os-{kategorie}-{rolle}[-{variante}]. Primitive (accent-NNN) dürfen nur hier verwendet werden, Komponenten nutzen nur semantische Namen.",
+ "prefix": "os",
  "tokens": {
-  "bg": {
+  "color-bg-page": {
    "light": "#f2f2f7",
    "dark": "#000000",
    "role": "Seitenhintergrund",
    "group": "Flächen"
   },
-  "card": {
+  "color-bg-surface": {
    "light": "#ffffff",
    "dark": "#1c1c1e",
    "role": "Karten und Listen",
    "group": "Flächen"
   },
-  "card2": {
+  "color-bg-surface-raised": {
    "light": "#ffffff",
    "dark": "#2c2c2e",
    "role": "Karte auf Karte, zum Beispiel in Fenstern",
    "group": "Flächen"
   },
-  "ink": {
+  "color-text-primary": {
    "light": "#000000",
    "dark": "#ffffff",
    "role": "Haupttext",
    "group": "Text"
   },
-  "mut": {
+  "color-text-secondary": {
    "light": "#6c6c70",
    "dark": "#98989f",
    "role": "Zweittext, Beschriftungen",
    "group": "Text"
   },
-  "ter": {
+  "color-icon-muted": {
    "value": "#8e8e93",
    "role": "Dritte Grautönung für Symbole, Pfeile und Linien. Nicht für Text (dafür --mut)",
    "group": "Text"
   },
-  "sep": {
+  "color-separator": {
    "light": "#e5e5ea",
    "dark": "#38383a",
    "role": "Trennlinien",
    "group": "Flächen"
   },
-  "fill": {
+  "color-fill-control": {
    "light": "rgba(118,118,128,.12)",
    "dark": "rgba(118,118,128,.24)",
    "role": "Eingabefelder, Chips, Schalter-Hintergrund",
    "group": "Flächen"
   },
-  "sh": {
+  "shadow-color": {
    "light": "rgba(0,0,0,.12)",
    "dark": "rgba(0,0,0,.55)",
    "role": "Schatten",
    "group": "Effekte"
   },
-  "glass": {
+  "glass-fill": {
    "light": "rgba(255,255,255,.72)",
    "dark": "rgba(44,44,46,.72)",
    "role": "Glasfläche (Kopfzeile, Leisten)",
    "group": "Glas"
   },
-  "glass2": {
+  "glass-fill-subtle": {
    "light": "rgba(255,255,255,.16)",
    "dark": "rgba(30,30,34,.24)",
    "role": "Glas der Tab-Leiste",
    "group": "Glas"
   },
-  "rimA": {
+  "glass-rim-strong": {
    "light": "rgba(255,255,255,1)",
    "dark": "rgba(255,255,255,.5)",
    "role": "Glasrand, hell",
    "group": "Glas"
   },
-  "rimB": {
+  "glass-rim-weak": {
    "light": "rgba(255,255,255,.15)",
    "dark": "rgba(255,255,255,.04)",
    "role": "Glasrand, dunkel",
    "group": "Glas"
   },
-  "hiA": {
+  "glass-highlight-strong": {
    "light": "rgba(255,255,255,.95)",
    "dark": "rgba(255,255,255,.4)",
    "role": "Glanzlicht stark",
    "group": "Glas"
   },
-  "hiB": {
+  "glass-highlight-weak": {
    "light": "rgba(255,255,255,.65)",
    "dark": "rgba(255,255,255,.18)",
    "role": "Glanzlicht schwach",
    "group": "Glas"
   },
-  "occ": {
+  "glass-inner-shadow": {
    "light": "rgba(255,255,255,.22)",
    "dark": "rgba(0,0,0,.35)",
    "role": "Innenschatten des Glases",
    "group": "Glas"
   },
-  "sheen": {
+  "glass-sheen": {
    "light": "rgba(255,255,255,.16)",
    "dark": "rgba(255,255,255,.07)",
    "role": "Schimmer auf dem Glas",
    "group": "Glas"
   },
-  "gs1": {
+  "glass-shadow-near": {
    "light": "rgba(0,0,0,.1)",
    "dark": "rgba(0,0,0,.5)",
    "role": "Glasschatten nah",
    "group": "Glas"
   },
-  "gs2": {
+  "glass-shadow-far": {
    "light": "rgba(0,0,0,.16)",
    "dark": "rgba(0,0,0,.6)",
    "role": "Glasschatten weit",
    "group": "Glas"
   },
-  "btn": {
-   "light": "var(--a)",
-   "dark": "var(--adb)",
+  "color-accent-fill": {
+   "light": "var(--os-accent-600)",
+   "dark": "var(--os-accent-500)",
    "role": "Gefüllter Akzentknopf (dunkel mit dunklerer Stufe, damit weißer Text 4,5:1 erreicht)",
    "group": "Akzent"
   },
-  "acc": {
-   "light": "var(--a)",
-   "dark": "var(--atd)",
+  "color-accent-text": {
+   "light": "var(--os-accent-600)",
+   "dark": "var(--os-accent-200)",
    "role": "Akzentfarbe für Text und Symbole",
    "group": "Akzent"
   },
-  "tint": {
-   "light": "rgba(var(--ar),.12)",
-   "dark": "rgba(var(--ard),.28)",
+  "color-accent-tint": {
+   "light": "rgba(var(--os-accent-600-rgb),.12)",
+   "dark": "rgba(var(--os-accent-400-rgb),.28)",
    "role": "Zarte Akzentfläche (aktiver Tab, kleine Knöpfe)",
    "group": "Akzent"
   },
-  "ok": {
+  "color-success": {
    "light": "#1f7a36",
    "dark": "#30d158",
    "role": "Erfolg",
    "group": "Status"
   },
-  "warn": {
+  "color-warning": {
    "light": "#c93400",
    "dark": "#ff9f0a",
    "role": "Warnung",
    "group": "Status"
   },
-  "bad": {
+  "color-danger": {
    "light": "#d70015",
    "dark": "#ff453a",
    "role": "Fehler, Löschen",
    "group": "Status"
   },
-  "cb": {
+  "color-category-blue": {
    "light": "#006ebe",
    "dark": "#8bc3fd",
    "role": "Zweitpalette: Blau",
    "group": "Zweitpalette"
   },
-  "cg": {
+  "color-category-green": {
    "light": "#068050",
    "dark": "#6cd79d",
    "role": "Zweitpalette: Grün",
    "group": "Zweitpalette"
   },
-  "co": {
+  "color-category-orange": {
    "light": "#a55109",
    "dark": "#fda670",
    "role": "Zweitpalette: Orange",
    "group": "Zweitpalette"
   },
-  "cr": {
+  "color-category-red": {
    "light": "#b2403d",
    "dark": "#fda19a",
    "role": "Zweitpalette: Rot",
    "group": "Zweitpalette"
   },
-  "ct": {
+  "color-category-teal": {
    "light": "#02798b",
    "dark": "#32d3ee",
    "role": "Zweitpalette: Türkis",
    "group": "Zweitpalette"
   },
-  "cp": {
+  "color-category-purple": {
    "light": "#8050b0",
    "dark": "#d0a9fe",
    "role": "Zweitpalette: Violett",
    "group": "Zweitpalette"
   },
-  "r-card": {
+  "radius-card": {
    "value": "24px",
    "role": "Eckenradius Karten",
    "group": "Maße und Schrift"
   },
-  "r-ctl": {
+  "radius-control": {
    "value": "16px",
    "role": "Eckenradius Knöpfe und Felder",
    "group": "Maße und Schrift"
   },
-  "r-sm": {
+  "radius-small": {
    "value": "10px",
    "role": "Eckenradius klein",
    "group": "Maße und Schrift"
   },
-  "r-xs": {
+  "radius-tiny": {
    "value": "6px",
    "role": "Eckenradius sehr klein",
    "group": "Maße und Schrift"
   },
-  "tabs-h": {
+  "size-tabbar-height": {
    "value": "64px",
    "role": "Höhe der Tab-Leiste",
    "group": "Maße und Schrift"
   },
-  "tb-b": {
+  "space-tabbar-inset": {
    "value": "max(10px,calc(env(safe-area-inset-bottom) - 12px))",
    "role": "Abstand der Tab-Leiste zum unteren Rand",
    "group": "Maße und Schrift"
   },
-  "mono": {
+  "font-mono": {
    "value": "ui-monospace,\"SF Mono\",Menlo,Consolas,\"Liberation Mono\",monospace",
    "role": "Schrift für Tabs und Zahlen",
    "group": "Maße und Schrift"
+  },
+  "color-accent-emphasis": {
+   "light": "var(--os-accent-700)",
+   "dark": "var(--os-accent-200)",
+   "role": "Betonte Akzentfarbe für Text (zum Beispiel Akkorde)",
+   "group": "Akzent"
   }
  },
  "accents": {
   "indigo": {
-   "a": "#4c55bc",
-   "al": "#7988ed",
-   "ald": "#8b9bfe",
-   "ad": "#7988ed",
-   "at": "#323981",
-   "atd": "#c4cefd",
-   "ar": "76,85,188",
-   "ard": "121,136,237",
-   "adb": "#616dd0"
+   "700": "#323981",
+   "600": "#4c55bc",
+   "500": "#616dd0",
+   "400": "#7988ed",
+   "300": "#8b9bfe",
+   "200": "#c4cefd",
+   "600-rgb": "76,85,188",
+   "400-rgb": "121,136,237"
   },
   "violett": {
-   "a": "#7945ab",
-   "al": "#a878db",
-   "ald": "#bb8aef",
-   "ad": "#a878db",
-   "at": "#522d74",
-   "atd": "#dec3fe",
-   "ar": "121,69,171",
-   "ard": "168,120,219",
-   "adb": "#8f5fc0"
+   "700": "#522d74",
+   "600": "#7945ab",
+   "500": "#8f5fc0",
+   "400": "#a878db",
+   "300": "#bb8aef",
+   "200": "#dec3fe",
+   "600-rgb": "121,69,171",
+   "400-rgb": "168,120,219"
   },
   "pink": {
-   "a": "#a52f63",
-   "al": "#d86692",
-   "ald": "#ed79a4",
-   "ad": "#d86692",
-   "at": "#711e42",
-   "atd": "#febbd1",
-   "ar": "165,47,99",
-   "ard": "216,102,146",
-   "adb": "#be4f7b"
+   "700": "#711e42",
+   "600": "#a52f63",
+   "500": "#be4f7b",
+   "400": "#d86692",
+   "300": "#ed79a4",
+   "200": "#febbd1",
+   "600-rgb": "165,47,99",
+   "400-rgb": "216,102,146"
   },
   "salbei": {
-   "a": "#057649",
-   "al": "#15ad6e",
-   "ald": "#37c080",
-   "ad": "#15ad6e",
-   "at": "#045030",
-   "atd": "#97e5b8",
-   "ar": "5,118,73",
-   "ard": "21,173,110",
-   "adb": "#048754"
+   "700": "#045030",
+   "600": "#057649",
+   "500": "#048754",
+   "400": "#15ad6e",
+   "300": "#37c080",
+   "200": "#97e5b8",
+   "600-rgb": "5,118,73",
+   "400-rgb": "21,173,110"
   },
   "ozean": {
-   "a": "#0065b0",
-   "al": "#3e96ea",
-   "ald": "#52a9fe",
-   "ad": "#3e96ea",
-   "at": "#024478",
-   "atd": "#afd5fd",
-   "ar": "0,101,176",
-   "ard": "62,150,234",
-   "adb": "#1878ca"
+   "700": "#024478",
+   "600": "#0065b0",
+   "500": "#1878ca",
+   "400": "#3e96ea",
+   "300": "#52a9fe",
+   "200": "#afd5fd",
+   "600-rgb": "0,101,176",
+   "400-rgb": "62,150,234"
   },
   "bernstein": {
-   "a": "#994a07",
-   "al": "#d8732b",
-   "ald": "#ed8641",
-   "ad": "#d8732b",
-   "at": "#693000",
-   "atd": "#ffc29e",
-   "ar": "153,74,7",
-   "ard": "216,115,43",
-   "adb": "#bb5b05"
+   "700": "#693000",
+   "600": "#994a07",
+   "500": "#bb5b05",
+   "400": "#d8732b",
+   "300": "#ed8641",
+   "200": "#ffc29e",
+   "600-rgb": "153,74,7",
+   "400-rgb": "216,115,43"
   }
  },
  "default_accent": "indigo"

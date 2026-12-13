@@ -4,169 +4,169 @@
   {
    "id": "ink-bg-hell",
    "label": "Haupttext auf Hintergrund (hell)",
-   "fg": "token:ink:light",
-   "bg": "token:bg:light",
+   "fg": "token:color-text-primary:light",
+   "bg": "token:color-bg-page:light",
    "min": 7
   },
   {
    "id": "ink-bg-dunkel",
    "label": "Haupttext auf Hintergrund (dunkel)",
-   "fg": "token:ink:dark",
-   "bg": "token:bg:dark",
+   "fg": "token:color-text-primary:dark",
+   "bg": "token:color-bg-page:dark",
    "min": 7
   },
   {
    "id": "ink-card-hell",
    "label": "Haupttext auf Karte (hell)",
-   "fg": "token:ink:light",
-   "bg": "token:card:light",
+   "fg": "token:color-text-primary:light",
+   "bg": "token:color-bg-surface:light",
    "min": 7
   },
   {
    "id": "ink-card-dunkel",
    "label": "Haupttext auf Karte (dunkel)",
-   "fg": "token:ink:dark",
-   "bg": "token:card:dark",
+   "fg": "token:color-text-primary:dark",
+   "bg": "token:color-bg-surface:dark",
    "min": 7
   },
   {
    "id": "mut-card-hell",
    "label": "Zweittext auf Karte (hell)",
-   "fg": "token:mut:light",
-   "bg": "token:card:light",
+   "fg": "token:color-text-secondary:light",
+   "bg": "token:color-bg-surface:light",
    "min": 4.5
   },
   {
    "id": "mut-card-dunkel",
    "label": "Zweittext auf Karte (dunkel)",
-   "fg": "token:mut:dark",
-   "bg": "token:card:dark",
+   "fg": "token:color-text-secondary:dark",
+   "bg": "token:color-bg-surface:dark",
    "min": 4.5
   },
   {
    "id": "mut-bg-hell",
    "label": "Zweittext auf Hintergrund (hell)",
-   "fg": "token:mut:light",
-   "bg": "token:bg:light",
+   "fg": "token:color-text-secondary:light",
+   "bg": "token:color-bg-page:light",
    "min": 4.5
   },
   {
    "id": "mut-bg-dunkel",
    "label": "Zweittext auf Hintergrund (dunkel)",
-   "fg": "token:mut:dark",
-   "bg": "token:bg:dark",
+   "fg": "token:color-text-secondary:dark",
+   "bg": "token:color-bg-page:dark",
    "min": 4.5
   },
   {
    "id": "ok-hell",
    "label": "Erfolg-Text auf Karte (hell)",
-   "fg": "token:ok:light",
-   "bg": "token:card:light",
+   "fg": "token:color-success:light",
+   "bg": "token:color-bg-surface:light",
    "min": 4.5
   },
   {
    "id": "ok-dunkel",
    "label": "Erfolg-Text auf Karte (dunkel)",
-   "fg": "token:ok:dark",
-   "bg": "token:card:dark",
+   "fg": "token:color-success:dark",
+   "bg": "token:color-bg-surface:dark",
    "min": 4.5
   },
   {
    "id": "warn-hell",
    "label": "Warn-Text auf Karte (hell)",
-   "fg": "token:warn:light",
-   "bg": "token:card:light",
+   "fg": "token:color-warning:light",
+   "bg": "token:color-bg-surface:light",
    "min": 4.5
   },
   {
    "id": "warn-dunkel",
    "label": "Warn-Text auf Karte (dunkel)",
-   "fg": "token:warn:dark",
-   "bg": "token:card:dark",
+   "fg": "token:color-warning:dark",
+   "bg": "token:color-bg-surface:dark",
    "min": 4.5
   },
   {
    "id": "bad-hell",
    "label": "Fehler-Text auf Karte (hell)",
-   "fg": "token:bad:light",
-   "bg": "token:card:light",
+   "fg": "token:color-danger:light",
+   "bg": "token:color-bg-surface:light",
    "min": 4.5
   },
   {
    "id": "bad-dunkel",
    "label": "Fehler-Text auf Karte (dunkel)",
-   "fg": "token:bad:dark",
-   "bg": "token:card:dark",
+   "fg": "token:color-danger:dark",
+   "bg": "token:color-bg-surface:dark",
    "min": 4.5
   },
   {
    "id": "knopf-hell",
    "label": "Weißer Text auf gefülltem Akzentknopf (hell)",
    "fg": "#ffffff",
-   "bg": "accent:a",
+   "bg": "accent:600",
    "min": 4.5
   },
   {
    "id": "knopf-dunkel",
    "label": "Weißer Text auf gefülltem Akzentknopf (dunkel)",
    "fg": "#ffffff",
-   "bg": "accent:adb",
+   "bg": "accent:500",
    "min": 4.5
   },
   {
    "id": "akzent-text-hell",
    "label": "Akzentfarbe als Text auf Karte (hell)",
-   "fg": "accent:a",
-   "bg": "token:card:light",
+   "fg": "accent:600",
+   "bg": "token:color-bg-surface:light",
    "min": 4.5
   },
   {
    "id": "akzent-text-dunkel",
    "label": "Akzentfarbe als Text auf Karte (dunkel)",
-   "fg": "accent:atd",
-   "bg": "token:card:dark",
+   "fg": "accent:200",
+   "bg": "token:color-bg-surface:dark",
    "min": 4.5
   },
   {
    "id": "akkord-hell",
    "label": "Dunkle Akzentstufe (--at) auf Karte (hell)",
-   "fg": "accent:at",
-   "bg": "token:card:light",
+   "fg": "accent:700",
+   "bg": "token:color-bg-surface:light",
    "min": 4.5
   },
   {
    "id": "akkord-dunkel",
    "label": "Helle Akzentstufe (--atd) auf Karte (dunkel)",
-   "fg": "accent:atd",
-   "bg": "token:card:dark",
+   "fg": "accent:200",
+   "bg": "token:color-bg-surface:dark",
    "min": 4.5
   },
   {
    "id": "knopf-form-dunkel",
    "label": "Gefüllter Knopf hebt sich von der Karte ab (dunkel)",
-   "fg": "accent:adb",
-   "bg": "token:card:dark",
+   "fg": "accent:500",
+   "bg": "token:color-bg-surface:dark",
    "min": 3
   },
   {
    "id": "knopf-form-hell",
    "label": "Gefüllter Knopf hebt sich von der Karte ab (hell)",
-   "fg": "accent:a",
-   "bg": "token:card:light",
+   "fg": "accent:600",
+   "bg": "token:color-bg-surface:light",
    "min": 3
   },
   {
    "id": "ter-grafik-hell",
    "label": "Dritte Grautönung für Symbole auf Karte (hell). Nicht für Text und nicht auf dem Seitenhintergrund (dort 2,9:1)",
-   "fg": "token:ter:light",
-   "bg": "token:card:light",
+   "fg": "token:color-icon-muted:light",
+   "bg": "token:color-bg-surface:light",
    "min": 3
   },
   {
    "id": "ter-grafik-dunkel",
    "label": "Dritte Grautönung für Symbole auf Karte (dunkel)",
-   "fg": "token:ter:dark",
-   "bg": "token:card:dark",
+   "fg": "token:color-icon-muted:dark",
+   "bg": "token:color-bg-surface:dark",
    "min": 3
   }
  ]
