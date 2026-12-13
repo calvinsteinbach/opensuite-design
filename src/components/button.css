@@ -1,0 +1,16 @@
+/* Knopf (.btn). Neutrale Karte mit Akzenttext. Zustände: :active, [disabled], :focus-visible.
+   Varianten: .pri gefüllt (Hauptaktion, höchstens einmal pro Ansicht), .ghost ohne Fläche, .sm klein, .icon quadratisch (nur Symbol, braucht aria-label),
+   .danger zerstörerische Aktion, .on eingeschaltet (Umschalter). Mindesthöhe 44 px = Tippfläche nach WCAG 2.5.5. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:0;background:var(--os-color-bg-surface);color:var(--os-color-accent-text);border-radius:var(--os-radius-control);cursor:pointer;font-weight:600;font-size:17px;white-space:nowrap;-webkit-tap-highlight-color:transparent;text-decoration:none}
+.btn:active{opacity:.7}
+.btn.pri,.btn.on{background:var(--os-color-accent-fill);color:var(--os-color-text-on-accent)}
+.btn.ghost{background:transparent}
+.btn.icon{width:44px;padding:0}
+.btn.sm{min-height:32px;padding:0 12px;font-size:15px;border-radius:var(--os-radius-small);background:var(--os-color-accent-tint)}
+.btn.danger{color:var(--os-color-danger)}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.btn svg{width:22px;height:22px;flex:none}
+.btn:focus-visible,.seg button:focus-visible{outline:2px solid var(--os-color-accent-text);outline-offset:1px}
+/* Rückmeldung beim Antippen (gilt auch für Chip und Segment) */
+.btn,.chip,.seg button{transition:background-color .15s,opacity .15s,transform .12s}
+.btn:active,.chip:active{transform:scale(.97)}

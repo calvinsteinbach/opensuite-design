@@ -88,5 +88,36 @@ class Migration(unittest.TestCase):
         t2, n2 = migrate_names.migrate_text(t)
         self.assertEqual((t, 0), (t2, n2))
 
+class Komponenten(unittest.TestCase):
+    def setUp(self):
+        self.core = build.load('core.json')
+        self.tmp = tempfile.mkdtemp()
+        self.orig = build.component_files
+    def tearDown(self):
+        build.component_files = self.orig
+    def _mit(self, css):
+        p = os.path.join(self.tmp, 'test.css'); open(p, 'w', encoding='utf-8').write(css)
+        build.component_files = lambda: [('test', p)]
+        return build.lint_components(set(self.core['tokens']))
+    def test_echte_komponenten_sind_sauber(self):
+        self.assertEqual(build.lint_components(set(self.core['tokens'])), [])
+    def test_feste_farbe_wird_erkannt(self):
+        self.assertTrue(any('feste Farbe' in e for e in self._mit('.x{color:#fff}')))
+        self.assertTrue(any('feste Farbe' in e for e in self._mit('.x{background:rgba(0,0,0,.1)}')))
+    def test_primitive_sind_verboten(self):
+        self.assertTrue(any('Primitive' in e for e in self._mit('.x{color:var(--os-accent-600)}')))
+    def test_variable_ohne_praefix_und_unbekannte(self):
+        self.assertTrue(any('ohne Präfix' in e for e in self._mit('.x{color:var(--bg)}')))
+        self.assertTrue(any('unbekanntes Token' in e for e in self._mit('.x{color:var(--os-color-gibt-es-nicht)}')))
+    def test_important_verboten(self):
+        self.assertTrue(any('important' in e for e in self._mit('.x{color:red!important}')))
+    def test_kommentare_werden_ignoriert(self):
+        self.assertEqual(self._mit('/* #fff rgba(0,0,0,1) */ .x{color:var(--os-color-text-primary)}'), [])
+    def test_ausgabe_enthaelt_alle_bausteine(self):
+        css = build.build_components()
+        for sel in ('.btn{', '.seg{', '.chip{', '.badge{', '.card{', '.list{', '.empty{'):
+            self.assertIn(sel, css)
+        self.assertEqual(css.count('{'), css.count('}'))
+
 if __name__ == '__main__':
     unittest.main()

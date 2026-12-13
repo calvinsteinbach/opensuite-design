@@ -1,0 +1,7 @@
+/* Karte (.card) und gruppierte Liste (.list). Eine Karte fasst zusammengehörige Zeilen. Zeilen einer .list trennt eine feine Linie (nicht bei der ersten).
+   .empty: Hinweis, wenn eine Liste leer ist. */
+.card{background:var(--os-color-bg-surface);border-radius:var(--os-radius-card);overflow:hidden;box-shadow:var(--os-shadow-card)}
+.list{list-style:none;margin:0;padding:0}
+.list li{position:relative}
+.list li+li::before{content:'';position:absolute;top:0;left:16px;right:16px;height:.5px;background:var(--os-color-separator)}
+.empty{padding:28px 16px;text-align:center;color:var(--os-color-text-secondary);font-size:15px}

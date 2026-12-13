@@ -227,6 +227,27 @@
    "dark": "var(--os-accent-200)",
    "role": "Betonte Akzentfarbe für Text (zum Beispiel Akkorde)",
    "group": "Akzent"
+  },
+  "color-text-on-accent": {
+   "value": "#ffffff",
+   "role": "Text und Symbole auf gefülltem Akzent (Knopf, aktiver Chip)",
+   "group": "Akzent"
+  },
+  "color-fill-control-selected": {
+   "light": "#ffffff",
+   "dark": "#636366",
+   "role": "Gewählter Eintrag im Segment-Schalter",
+   "group": "Flächen"
+  },
+  "shadow-control": {
+   "value": "0 1px 3px rgba(0,0,0,.12)",
+   "role": "Schatten kleiner angehobener Bedienelemente (gewähltes Segment)",
+   "group": "Effekte"
+  },
+  "shadow-card": {
+   "value": "0 1px 2px light-dark(rgba(0,0,0,.05),rgba(0,0,0,.3)),0 0 0 .5px light-dark(rgba(0,0,0,.04),rgba(255,255,255,.05))",
+   "role": "Karte: feine Kante und weicher Schatten",
+   "group": "Effekte"
   }
  },
  "accents": {

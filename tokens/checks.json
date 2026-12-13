@@ -102,14 +102,14 @@
   {
    "id": "knopf-hell",
    "label": "Weißer Text auf gefülltem Akzentknopf (hell)",
-   "fg": "#ffffff",
+   "fg": "token:color-text-on-accent:light",
    "bg": "accent:600",
    "min": 4.5
   },
   {
    "id": "knopf-dunkel",
    "label": "Weißer Text auf gefülltem Akzentknopf (dunkel)",
-   "fg": "#ffffff",
+   "fg": "token:color-text-on-accent:dark",
    "bg": "accent:500",
    "min": 4.5
   },
@@ -168,6 +168,20 @@
    "fg": "token:color-icon-muted:dark",
    "bg": "token:color-bg-surface:dark",
    "min": 3
+  },
+  {
+   "id": "segment-gewaehlt-hell",
+   "label": "Beschriftung (15 px) auf gewähltem Segment (hell)",
+   "fg": "token:color-text-primary:light",
+   "bg": "token:color-fill-control-selected:light",
+   "min": 4.5
+  },
+  {
+   "id": "segment-gewaehlt-dunkel",
+   "label": "Beschriftung (15 px) auf gewähltem Segment (dunkel)",
+   "fg": "token:color-text-primary:dark",
+   "bg": "token:color-fill-control-selected:dark",
+   "min": 4.5
   }
  ]
 }

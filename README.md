@@ -11,12 +11,25 @@ Quelle der Wahrheit für das Aussehen ist OpenFret.
 | `tokens/core.json` | Kern-Tokens: Farben (hell und dunkel), sechs Akzente, Radien, Maße, Schrift. Jede Zeile mit Rolle und Gruppe |
 | `tokens/checks.json` | Kontrastregeln (WCAG 2.1). Bekannte Abweichungen sind mit Grund und Untergrenze eingetragen |
 | `tokens/legacy.json` | Alte Kurznamen auf neue Namen abgebildet (für Migration und `dist/legacy.css`) |
+| `src/components/*.css` | Bausteine: Knopf, Segment-Schalter, Chip, Badge, Karte und Liste. Nur semantische Tokens, keine festen Farben (der Build prüft das) |
 | `src/glass.css` | Flüssigglas für die Tab-Leiste (`.glass`, `.lens`) |
-| `tools/build.py` | Erzeugt `dist/tokens.css`, `dist/legacy.css`, `dist/glass.css` und `dist/preview.html`, prüft Kontrast und Namensschema |
+| `tools/build.py` | Erzeugt `dist/tokens.css`, `dist/components.css`, `dist/legacy.css`, `dist/glass.css` und `dist/preview.html`, prüft Kontrast und Namensschema |
 | `tools/migrate_names.py` | Benennt veraltete Variablen in einer App auf das semantische Schema um |
 | `tests/` | Tests für Generator und Kontrastprüfung |
 
 App-eigene Tokens (zum Beispiel die Farben des Looper-Decks in OpenFret) gehören **nicht** hierher, sondern in die App.
+
+## Bausteine
+
+| Baustein | Klassen | Hinweis |
+|---|---|---|
+| Knopf | `.btn` mit `.pri` (gefüllt, Hauptaktion), `.ghost`, `.sm`, `.icon`, `.danger`, `.on` | mindestens 44 px hoch, Symbolknöpfe brauchen `aria-label` |
+| Segment-Schalter | `.seg` mit `button`, gewählt: `.on` | Spalten passen sich der Zahl der Knöpfe an |
+| Chip | `.chip`, gewählt: `.on` | Filterleiste |
+| Badge | `.badge` mit `.a`, `.b-r`, `.b-g`, `.b-o`, `.b-t`, `.b-p` | Farben aus `--os-color-category-*` |
+| Karte, Liste | `.card`, `.list` mit `li`, `.empty` | Linien zwischen Zeilen, ohne die erste |
+
+Die Klassennamen sind die gemeinsame Schnittstelle der Apps. Komponenten benutzen nur semantische Tokens (keine Primitive, keine festen Farben, kein `!important`), das prüft der Build.
 
 ## Namensschema
 

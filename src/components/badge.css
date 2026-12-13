@@ -1,0 +1,9 @@
+/* Badge (.badge): kleine Marke neben einem Titel. Standard grau. Farben: .a blau, .b-r rot, .b-g grün, .b-o orange, .b-t türkis, .b-p violett
+   (Zweitpalette --os-color-category-*, Fläche 14 bis 16 % der Farbe). */
+.badge{display:inline-block;font-size:11px;line-height:14px;font-weight:600;padding:1px 6px;border-radius:var(--os-radius-tiny);background:var(--os-color-fill-control);color:var(--os-color-text-secondary);margin-left:4px;vertical-align:1px}
+.badge.a{background:color-mix(in srgb,var(--os-color-category-blue) 14%,transparent);color:var(--os-color-category-blue)}
+.badge.b-r{background:color-mix(in srgb,var(--os-color-category-red) 14%,transparent);color:var(--os-color-category-red)}
+.badge.b-g{background:color-mix(in srgb,var(--os-color-category-green) 15%,transparent);color:var(--os-color-category-green)}
+.badge.b-o{background:color-mix(in srgb,var(--os-color-category-orange) 16%,transparent);color:var(--os-color-category-orange)}
+.badge.b-t{background:color-mix(in srgb,var(--os-color-category-teal) 15%,transparent);color:var(--os-color-category-teal)}
+.badge.b-p{background:color-mix(in srgb,var(--os-color-category-purple) 14%,transparent);color:var(--os-color-category-purple)}

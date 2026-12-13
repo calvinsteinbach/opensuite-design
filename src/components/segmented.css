@@ -1,0 +1,5 @@
+/* Segment-Schalter (.seg): eine Auswahl aus wenigen Optionen. Aufbau: <div class="seg"><button class="on">…</button><button>…</button></div>.
+   Die Spalten passen sich der Zahl der Knöpfe an. Fokus: siehe button.css. */
+.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:3px;border-radius:14px;background:var(--os-color-fill-control);gap:2px}
+.seg button{border:0;background:transparent;padding:0 12px;height:36px;border-radius:11px;cursor:pointer;font-weight:500;font-size:15px;white-space:nowrap}
+.seg button.on{background:var(--os-color-fill-control-selected);box-shadow:var(--os-shadow-control);font-weight:600}
