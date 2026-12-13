@@ -1,0 +1,167 @@
+{
+ "$beschreibung": "Kontrastregeln (WCAG 2.1). fg und bg: Farbwert, accent:SCHLÜSSEL (für jeden Akzent) oder token:NAME:hell|dunkel. min = Mindestverhältnis. known = bekannte Abweichung: der Build läuft weiter, solange der Wert nicht unter floor fällt.",
+ "checks": [
+  {
+   "id": "ink-bg-hell",
+   "label": "Haupttext auf Hintergrund (hell)",
+   "fg": "token:ink:light",
+   "bg": "token:bg:light",
+   "min": 7
+  },
+  {
+   "id": "ink-bg-dunkel",
+   "label": "Haupttext auf Hintergrund (dunkel)",
+   "fg": "token:ink:dark",
+   "bg": "token:bg:dark",
+   "min": 7
+  },
+  {
+   "id": "ink-card-hell",
+   "label": "Haupttext auf Karte (hell)",
+   "fg": "token:ink:light",
+   "bg": "token:card:light",
+   "min": 7
+  },
+  {
+   "id": "ink-card-dunkel",
+   "label": "Haupttext auf Karte (dunkel)",
+   "fg": "token:ink:dark",
+   "bg": "token:card:dark",
+   "min": 7
+  },
+  {
+   "id": "mut-card-hell",
+   "label": "Zweittext auf Karte (hell)",
+   "fg": "token:mut:light",
+   "bg": "token:card:light",
+   "min": 4.5
+  },
+  {
+   "id": "mut-card-dunkel",
+   "label": "Zweittext auf Karte (dunkel)",
+   "fg": "token:mut:dark",
+   "bg": "token:card:dark",
+   "min": 4.5
+  },
+  {
+   "id": "mut-bg-hell",
+   "label": "Zweittext auf Hintergrund (hell)",
+   "fg": "token:mut:light",
+   "bg": "token:bg:light",
+   "min": 4.5
+  },
+  {
+   "id": "mut-bg-dunkel",
+   "label": "Zweittext auf Hintergrund (dunkel)",
+   "fg": "token:mut:dark",
+   "bg": "token:bg:dark",
+   "min": 4.5
+  },
+  {
+   "id": "ok-hell",
+   "label": "Erfolg-Text auf Karte (hell)",
+   "fg": "token:ok:light",
+   "bg": "token:card:light",
+   "min": 4.5
+  },
+  {
+   "id": "ok-dunkel",
+   "label": "Erfolg-Text auf Karte (dunkel)",
+   "fg": "token:ok:dark",
+   "bg": "token:card:dark",
+   "min": 4.5
+  },
+  {
+   "id": "warn-hell",
+   "label": "Warn-Text auf Karte (hell)",
+   "fg": "token:warn:light",
+   "bg": "token:card:light",
+   "min": 4.5
+  },
+  {
+   "id": "warn-dunkel",
+   "label": "Warn-Text auf Karte (dunkel)",
+   "fg": "token:warn:dark",
+   "bg": "token:card:dark",
+   "min": 4.5
+  },
+  {
+   "id": "bad-hell",
+   "label": "Fehler-Text auf Karte (hell)",
+   "fg": "token:bad:light",
+   "bg": "token:card:light",
+   "min": 4.5
+  },
+  {
+   "id": "bad-dunkel",
+   "label": "Fehler-Text auf Karte (dunkel)",
+   "fg": "token:bad:dark",
+   "bg": "token:card:dark",
+   "min": 4.5
+  },
+  {
+   "id": "knopf-hell",
+   "label": "Weißer Text auf gefülltem Akzentknopf (hell)",
+   "fg": "#ffffff",
+   "bg": "accent:a",
+   "min": 4.5
+  },
+  {
+   "id": "knopf-dunkel",
+   "label": "Weißer Text auf gefülltem Akzentknopf (dunkel)",
+   "fg": "#ffffff",
+   "bg": "accent:ad",
+   "min": 4.5,
+   "known": {
+    "floor": 2.8,
+    "reason": "Die Palette hat im Dunkelmodus gleiche Helligkeit für alle Akzente; weißer Text liegt bei 2,9 bis 3,4:1. Entscheidung über dunklere Stufe oder dunklen Text steht aus."
+   }
+  },
+  {
+   "id": "akzent-text-hell",
+   "label": "Akzentfarbe als Text auf Karte (hell)",
+   "fg": "accent:a",
+   "bg": "token:card:light",
+   "min": 4.5
+  },
+  {
+   "id": "akzent-text-dunkel",
+   "label": "Akzentfarbe als Text auf Karte (dunkel)",
+   "fg": "accent:atd",
+   "bg": "token:card:dark",
+   "min": 4.5
+  },
+  {
+   "id": "akkord-hell",
+   "label": "Dunkle Akzentstufe (--at) auf Karte (hell)",
+   "fg": "accent:at",
+   "bg": "token:card:light",
+   "min": 4.5
+  },
+  {
+   "id": "akkord-dunkel",
+   "label": "Helle Akzentstufe (--atd) auf Karte (dunkel)",
+   "fg": "accent:atd",
+   "bg": "token:card:dark",
+   "min": 4.5
+  },
+  {
+   "id": "ter-card-hell",
+   "label": "Drittext auf Karte (hell)",
+   "fg": "token:ter:light",
+   "bg": "token:card:light",
+   "min": 4.5,
+   "known": {
+    "floor": 3.2,
+    "reason": "--ter liegt im hellen Modus bei 3,3:1; er färbt nur die kleine Fußzeile unter Mehr (Version, Hinweise)."
+   }
+  },
+  {
+   "id": "ter-card-dunkel",
+   "label": "Drittext auf Karte (dunkel)",
+   "fg": "token:ter:dark",
+   "bg": "token:card:dark",
+   "min": 4.5
+  }
+ ]
+}
